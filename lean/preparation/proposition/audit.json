@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The full monoid of nonnegative integers is admitted because its complement is empty. The condition allows any finite set of gaps.",
+      "clause": "numerical-semigroups",
+      "conclusion": "The equality concluding the implication compares exactly the original two additive submonoids, hence their underlying sets of nonnegative integers.",
+      "definitions": "An additive submonoid contains zero and is closed under addition. Cofiniteness in the nonnegative integers completes the definition in Section Two.",
+      "dependencies": "Mathlib supplies the additive submonoid and set finiteness primitives. The domain corresponds to the definition at the start of Section Two.",
+      "hypotheses": "The two finite-complement arrows supply the numerical semigroup hypotheses before the order-isomorphism premise.",
+      "nonvacuity": "The full monoid and, for example, the monoid consisting of zero and all integers at least two both satisfy the domain condition.",
+      "quantifiers": "The target universally quantifies over two additive submonoids of the natural numbers and imposes cofiniteness on each separately.",
+      "scope_and_credit": "The domain is that of Casabella, D’Anna, and García-Sánchez in the numbered Question Six Point Two, with unrestricted genus and multiplicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set and ideals with positive minimum are excluded by zero membership. Both the semigroup and the full natural-number set satisfy the two conditions.",
+      "clause": "normalized-ideals",
+      "conclusion": "Each integer-translation class has a unique minimum-zero representative, and selecting these representatives respects ideal addition and thereby divisibility.",
+      "definitions": "In a set of nonnegative integers, containing zero is equivalent to having minimum zero. Closure under addition by the semigroup is the second condition in the displayed definition.",
+      "dependencies": "Section Two defines relative ideals, and Section Three identifies their translation classes with the normalized ideal monoid. Lean uses the pointwise set addition supplied by Mathlib.",
+      "hypotheses": "Cofiniteness provides a sufficiently large semigroup element whose translate of the set lies in the semigroup, so the relative ideal condition of Section Two is met.",
+      "nonvacuity": "The original semigroup itself is a normalized ideal and the unit for addition, so the subtype is inhabited for each admissible semigroup.",
+      "quantifiers": "For each fixed numerical semigroup the subtype ranges over all sets of nonnegative integers that contain zero and are stable under addition by that semigroup.",
+      "scope_and_credit": "These are the normalized representatives explicitly set out by the three authors in Section Three, including representatives that properly contain the semigroup.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit ideal gives reflexivity and additive closure gives transitivity. Each witness contains zero, so dividing implies inclusion and mutual division implies equality.",
+      "clause": "divisibility",
+      "conclusion": "The first ideal divides the second in exactly the direction where adding the witness to the first produces the second.",
+      "definitions": "The carrier of the second ideal equals the pointwise sum of the carriers of the first and the witness, which is the Minkowski sum in the paper.",
+      "dependencies": "The definition uses Mathlib pointwise addition and the normalized-ideal subtype. It follows the additive divisibility definition and antisymmetry discussion in Section Five.",
+      "hypotheses": "The types enforce normalization of all three ideals over the common semigroup. Addition of normalized ideals is closed because both contain zero and are stable under semigroup addition.",
+      "nonvacuity": "Each ideal divides itself using the semigroup as the witness, and the unit ideal divides every ideal using that ideal as the witness.",
+      "quantifiers": "For every ordered pair of normalized ideals the definition existentially quantifies a third normalized ideal of the very same semigroup.",
+      "scope_and_credit": "The relation is the additive divisibility of the numbered question. The subsequent inclusion variant has its own distinct premise and paper location.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the full natural-number semigroup there is exactly one normalized ideal. The equivalence formulation applies to one-element posets without separate assumptions.",
+      "clause": "order-isomorphism",
+      "conclusion": "The premise expresses an isomorphism of the two divisibility posets, with the inverse preserving the order by reflection and surjectivity.",
+      "definitions": "The Lean equivalence of types equips the map with an inverse. The pointwise logical equivalence supplies both preservation and reflection of the divisibility relation.",
+      "dependencies": "The premise uses the Lean type equivalence and the pointwise addition relation checked in the preceding clause.",
+      "hypotheses": "The two cofinite semigroups determine the source and destination of the equivalence. Every pair is checked against its images under this same map.",
+      "nonvacuity": "For any permissible semigroup paired with itself, the identity equivalence satisfies the relation condition for every ordered pair.",
+      "quantifiers": "The premise existentially quantifies one bijection and then universally checks all ordered pairs of normalized ideals of the first semigroup.",
+      "scope_and_credit": "The numbered question asks for an abstract poset isomorphism. The earlier monoid-isomorphism question requires preserving the additional ideal addition operation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication includes the equal-semigroup case and the full natural-number semigroup, as required by the paper’s general definition.",
+      "clause": "reconstruction",
+      "conclusion": "An affirmative answer is the stated implication. Its negation is witnessed by distinct numerical semigroups with isomorphic ideal-class divisibility posets.",
+      "definitions": "Equality of the additive submonoids identifies the two original subsets of the natural numbers since the additive structure is inherited.",
+      "dependencies": "The statement uses the previous definitions and Mathlib primitives. The paper’s genus and multiplicity consequences identify invariants of the poset.",
+      "hypotheses": "The relevant comparison is by a bijection preserving and reflecting divisibility on normalized ideals, with no bound on genus or multiplicity and no lattice restriction.",
+      "nonvacuity": "Identical semigroups admit the identity isomorphism, so the premise has instances throughout the domain. A counterexample would require a pair of distinct semigroups.",
+      "quantifiers": "For every pair of additive submonoids satisfying the two cofiniteness hypotheses, the existence of the specified order isomorphism implies equality.",
+      "scope_and_credit": "The implication is the question explicitly posed by Casabella, D’Anna, and García-Sánchez on page nineteen. Other reconstruction results have different premises or restricted scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d62f698f9cb4254e8ea719a8842ae1dc6b499dbe8e6666f205bc8ae8559ad963",
+  "repository": "lean4human/L4H-20261212-192311-2BBF-NumericalSemigroupsFromIdealClassDivisibilityPosets",
+  "reviewer_operation": "site-review-z3y6tQs6e7YFE6BV8nsrwuHYsO94wRRvdf9yrnfFVQY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original numbered question quantifies over two arbitrary numerical semigroups and asks whether an isomorphism of their ideal-class divisibility posets implies equality. The frozen manuscript and Lean declaration match the two cofiniteness assumptions, minimum-zero ideal representatives, additive divisibility with a witness in the same semigroup, one bijection that preserves and reflects the relation for every pair, and equality of the original submonoids. The paper’s normalization isomorphism identifies the quotient-class presentation with this representative presentation.",
+  "source_digest": "e540a3c13ff8609f84b4d0acd3ba74af0eb8333615df1cf8f679b35052c72688",
+  "target_id": "proposition"
+}
