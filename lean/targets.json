@@ -9,5 +9,35 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-192311-2BBF-NumericalSemigroupsFromIdealClassDivisibilityPosets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S_1$ and $S_2$ be numerical semigroups. For each $S$, let $\\mathcal I_0(S)$ be the normalized ideals of $S$, which represent its ideal classes. For $I,J\\in\\mathcal I_0(S)$, write $I\\preceq J$ if $J=I+K$ for some $K\\in\\mathcal I_0(S)$, where $+$ is Minkowski addition. If $(\\mathcal I_0(S_1),\\preceq)$ and $(\\mathcal I_0(S_2),\\preceq)$ are isomorphic as posets, must $S_1=S_2$?",
+          "title": "Reconstructing numerical semigroups from ideal-class divisibility posets (Question 6.2)",
+          "value": "Tests whether the order of divisibility among ideal classes determines the original numerical semigroup."
+        },
+        "zh": {
+          "statement": "设 $S_1$ 和 $S_2$ 是数值半群。对每个 $S$，令 $\\mathcal I_0(S)$ 为 $S$ 的归一化理想集合，其中每个理想代表一个理想类。对 $I,J\\in\\mathcal I_0(S)$，若存在 $K\\in\\mathcal I_0(S)$ 使 $J=I+K$，就记 $I\\preceq J$，其中 $+$ 表示闵可夫斯基和。若 $(\\mathcal I_0(S_1),\\preceq)$ 与 $(\\mathcal I_0(S_2),\\preceq)$ 作为偏序集同构，是否必有 $S_1=S_2$？",
+          "title": "由理想类的整除偏序重建数值半群（问题 6.2）",
+          "value": "判定理想类之间的整除关系能否唯一确定原数值半群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Laura Casabella",
+          "Marco D’Anna",
+          "Pedro A. García-Sánchez"
+        ],
+        "locator": "§6, Question 6.2, its numbered divisibility-poset question, printed and PDF p. 19.",
+        "path": "README.md",
+        "prior_credit": "Casabella, D’Anna, and García-Sánchez recover the genus and multiplicity from the divisibility poset. García-Sánchez establishes reconstruction from the inclusion poset and from the ideal class monoid. Bonzio and García-Sánchez study reconstruction for the addition order in the multiplicity-three and lattice settings.",
+        "revision": "c959e97d0aa24818548733b74186946575e6099f",
+        "sha256": "e540a3c13ff8609f84b4d0acd3ba74af0eb8333615df1cf8f679b35052c72688"
+      },
+      "state": "preparing",
+      "target_digest": "0b2eb1efc2808ed2892f5b5684d679793129cc016560fefe60108b0d578e361d"
+    }
+  }
 }
