@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A numerical semigroup is an additive submonoid $S\\subseteq\\mathbb N_0$ with finite complement.",
+      "id": "numerical-semigroups",
+      "lean_fragment": "  ∀ (S₁ S₂ : AddSubmonoid ℕ),\n    Set.Finite {n : ℕ | n ∉ S₁} →\n    Set.Finite {n : ℕ | n ∉ S₂} →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A normalized ideal is a set $I\\subseteq\\mathbb N_0$ with $0\\in I$ and $I+S\\subseteq I$.",
+      "id": "normalized-ideals",
+      "lean_fragment": "def CasabellaQ62NormalizedIdeal (S : AddSubmonoid ℕ) :=\n  {I : Set ℕ // 0 ∈ I ∧ I + (S : Set ℕ) ⊆ I}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $I,J\\in\\mathcal I_0(S)$, write $I\\preceq J$ if $J=I+K$ for some $K\\in\\mathcal I_0(S)$, where $+$ is Minkowski addition.",
+      "id": "divisibility",
+      "lean_fragment": "def casabellaQ62Divides {S : AddSubmonoid ℕ}\n    (I J : CasabellaQ62NormalizedIdeal S) : Prop :=\n  ∃ K : CasabellaQ62NormalizedIdeal S, J.1 = I.1 + K.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An isomorphism of the divisibility posets is a bijection $f$ of the normalized ideals with $I\\preceq J\\iff f(I)\\preceq f(J)$ for every pair of ideals in its domain.",
+      "id": "order-isomorphism",
+      "lean_fragment": "    (∃ f : CasabellaQ62NormalizedIdeal S₁ ≃ CasabellaQ62NormalizedIdeal S₂,\n      ∀ I J : CasabellaQ62NormalizedIdeal S₁,\n        casabellaQ62Divides I J ↔ casabellaQ62Divides (f I) (f J)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $(\\mathcal I_0(S_1),\\preceq)$ and $(\\mathcal I_0(S_2),\\preceq)$ are isomorphic as posets, must $S_1=S_2$?",
+      "id": "reconstruction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (S₁ S₂ : AddSubmonoid ℕ),\n    Set.Finite {n : ℕ | n ∉ S₁} →\n    Set.Finite {n : ℕ | n ∉ S₂} →\n    (∃ f : CasabellaQ62NormalizedIdeal S₁ ≃ CasabellaQ62NormalizedIdeal S₂,\n      ∀ I J : CasabellaQ62NormalizedIdeal S₁,\n        casabellaQ62Divides I J ↔ casabellaQ62Divides (f I) (f J)) →\n    S₁ = S₂",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c959e97d0aa24818548733b74186946575e6099f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target represents each ideal class by its unique normalized ideal. It asks whether a bijection preserving and reflecting divisibility forces the two numerical semigroups to be equal.",
+      "credit": "Laura Casabella, Marco D’Anna, and Pedro A. García-Sánchez posed the numbered question and showed that the poset determines genus and multiplicity. García-Sánchez later proved reconstruction from the ideal-class monoid and from the inclusion poset. Bonzio and García-Sánchez obtained reconstruction results in the cases of multiplicity three and of a divisibility poset that is a lattice.",
+      "motivation": "The ideal-class divisibility poset records which normalized ideals are obtained by adding another normalized ideal. Since the poset determines genus and multiplicity, the authors ask whether it determines the entire numerical semigroup.",
+      "statement": "Let $S_1$ and $S_2$ be numerical semigroups. For each $S$, let $\\mathcal I_0(S)$ be the normalized ideals of $S$, which represent its ideal classes. For $I,J\\in\\mathcal I_0(S)$, write $I\\preceq J$ if $J=I+K$ for some $K\\in\\mathcal I_0(S)$, where $+$ is Minkowski addition. If $(\\mathcal I_0(S_1),\\preceq)$ and $(\\mathcal I_0(S_2),\\preceq)$ are isomorphic as posets, must $S_1=S_2$?",
+      "title": "Reconstructing numerical semigroups from ideal-class divisibility posets (Question 6.2)"
+    },
+    "zh": {
+      "contribution": "Lean 目标用唯一的归一化理想表示每个理想类，并询问两个半群的归一化理想之间存在保持且反映整除关系的双射时，两个数值半群是否必然相等。",
+      "credit": "Laura Casabella、Marco D’Anna 和 Pedro A. García-Sánchez 提出了这个编号问题，并证明整除偏序能确定亏格和重数。García-Sánchez 随后给出了从理想类幺半群及包含偏序重建的结果。Bonzio 和 García-Sánchez 研究了重数为三以及整除偏序为格时的重建。",
+      "motivation": "理想类的整除偏序记录哪些归一化理想可以由另一个归一化理想加上某个归一化理想得到。这个偏序能确定亏格和重数，因此作者追问它能否唯一确定整个数值半群。",
+      "statement": "设 $S_1$ 和 $S_2$ 是数值半群。对每个 $S$，令 $\\mathcal I_0(S)$ 为 $S$ 的归一化理想集合，其中每个理想代表一个理想类。对 $I,J\\in\\mathcal I_0(S)$，若存在 $K\\in\\mathcal I_0(S)$ 使 $J=I+K$，就记 $I\\preceq J$，其中 $+$ 表示闵可夫斯基和。若 $(\\mathcal I_0(S_1),\\preceq)$ 与 $(\\mathcal I_0(S_2),\\preceq)$ 作为偏序集同构，是否必有 $S_1=S_2$？",
+      "title": "由理想类的整除偏序重建数值半群（问题 6.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192311-2BBF-NumericalSemigroupsFromIdealClassDivisibilityPosets",
+  "review_scope": {
+    "boundary_cases": "The numerical semigroup of all nonnegative integers is included and its normalized-ideal poset is a singleton. Reflexivity and antisymmetry extend to this case.",
+    "correspondence": {
+      "conclusion": "The target asserts equality of the two additive submonoids of the nonnegative integers whenever the specified isomorphism exists.",
+      "correspondence": "Normalization chooses the unique minimum-zero representative and preserves class addition. A type equivalence and the two directions of the relation condition therefore express the paper’s order isomorphism.",
+      "definitions": "Sections Two and Three define numerical semigroups and identify ideal classes with the normalized ideals. Section Five defines divisibility by adding an ideal over the same semigroup.",
+      "hypotheses": "Each of the two additive submonoids has finite complement. A single bijection between their normalized ideals preserves and reflects divisibility on every pair.",
+      "reviewer": "site-review-z3y6tQs6e7YFE6BV8nsrwuHYsO94wRRvdf9yrnfFVQY",
+      "scope": "The target covers the numbered divisibility question over all numerical semigroups. The original paper separately mentions the inclusion version and a conditional algorithmic question.",
+      "source_statement": "The numbered Question Six Point Two on page nineteen asks whether isomorphic ideal-class divisibility posets force two numerical semigroups to be equal."
+    },
+    "dependencies": "The source correspondence uses the numerical semigroup and relative ideal definitions in Section Two, the normalization isomorphism in Section Three, and the divisibility definition in Section Five. The Lean text imports Mathlib.",
+    "domains": "The domain consists of cofinite additive submonoids of the nonnegative integers. The ideal carriers are subsets of the nonnegative integers containing zero and stable under addition by the parent semigroup.",
+    "nonvacuity": "Every numerical semigroup has its unit normalized ideal, and the identity equivalence satisfies the poset-isomorphism premise when both semigroups are the same.",
+    "preparer": "site-publication-c959e97d0aa24818548733b74186946575e6099f",
+    "reviewer": "site-review-z3y6tQs6e7YFE6BV8nsrwuHYsO94wRRvdf9yrnfFVQY",
+    "source_sha256": "e540a3c13ff8609f84b4d0acd3ba74af0eb8333615df1cf8f679b35052c72688",
+    "target_digest": "0b2eb1efc2808ed2892f5b5684d679793129cc016560fefe60108b0d578e361d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Laura Casabella",
+      "Marco D’Anna",
+      "Pedro A. García-Sánchez"
+    ],
+    "locator": "§6, Question 6.2, its numbered divisibility-poset question, printed and PDF p. 19.",
+    "path": "README.md",
+    "prior_credit": "Casabella, D’Anna, and García-Sánchez recover the genus and multiplicity from the divisibility poset. García-Sánchez establishes reconstruction from the inclusion poset and from the ideal class monoid. Bonzio and García-Sánchez study reconstruction for the addition order in the multiplicity-three and lattice settings.",
+    "revision": "c959e97d0aa24818548733b74186946575e6099f",
+    "sha256": "e540a3c13ff8609f84b4d0acd3ba74af0eb8333615df1cf8f679b35052c72688"
+  },
+  "source_digest": "e540a3c13ff8609f84b4d0acd3ba74af0eb8333615df1cf8f679b35052c72688",
+  "sources": {
+    "README.md": {
+      "sha256": "e540a3c13ff8609f84b4d0acd3ba74af0eb8333615df1cf8f679b35052c72688"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Pointwise\n\n/-- The representatives of ideal classes with minimum zero. -/\ndef CasabellaQ62NormalizedIdeal (S : AddSubmonoid ℕ) :=\n  {I : Set ℕ // 0 ∈ I ∧ I + (S : Set ℕ) ⊆ I}\n\n/-- Divisibility by addition of a normalized ideal of the same semigroup. -/\ndef casabellaQ62Divides {S : AddSubmonoid ℕ}\n    (I J : CasabellaQ62NormalizedIdeal S) : Prop :=\n  ∃ K : CasabellaQ62NormalizedIdeal S, J.1 = I.1 + K.1\n\n/-- Question 6.2 of arXiv:2302.09647v2, with the divisibility order. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S₁ S₂ : AddSubmonoid ℕ),\n    Set.Finite {n : ℕ | n ∉ S₁} →\n    Set.Finite {n : ℕ | n ∉ S₂} →\n    (∃ f : CasabellaQ62NormalizedIdeal S₁ ≃ CasabellaQ62NormalizedIdeal S₂,\n      ∀ I J : CasabellaQ62NormalizedIdeal S₁,\n        casabellaQ62Divides I J ↔ casabellaQ62Divides (f I) (f J)) →\n    S₁ = S₂\n",
+    "state": "preparing",
+    "target_digest": "0b2eb1efc2808ed2892f5b5684d679793129cc016560fefe60108b0d578e361d"
+  },
+  "target_id": "proposition"
+}
