@@ -24,6 +24,30 @@
           "value": "判定理想类之间的整除关系能否唯一确定原数值半群。"
         }
       },
+      "review": {
+        "boundary_cases": "The numerical semigroup of all nonnegative integers is included and its normalized-ideal poset is a singleton. Reflexivity and antisymmetry extend to this case.",
+        "correspondence": {
+          "conclusion": "The target asserts equality of the two additive submonoids of the nonnegative integers whenever the specified isomorphism exists.",
+          "correspondence": "Normalization chooses the unique minimum-zero representative and preserves class addition. A type equivalence and the two directions of the relation condition therefore express the paper’s order isomorphism.",
+          "definitions": "Sections Two and Three define numerical semigroups and identify ideal classes with the normalized ideals. Section Five defines divisibility by adding an ideal over the same semigroup.",
+          "hypotheses": "Each of the two additive submonoids has finite complement. A single bijection between their normalized ideals preserves and reflects divisibility on every pair.",
+          "reviewer": "site-review-z3y6tQs6e7YFE6BV8nsrwuHYsO94wRRvdf9yrnfFVQY",
+          "scope": "The target covers the numbered divisibility question over all numerical semigroups. The original paper separately mentions the inclusion version and a conditional algorithmic question.",
+          "source_statement": "The numbered Question Six Point Two on page nineteen asks whether isomorphic ideal-class divisibility posets force two numerical semigroups to be equal."
+        },
+        "dependencies": "The source correspondence uses the numerical semigroup and relative ideal definitions in Section Two, the normalization isomorphism in Section Three, and the divisibility definition in Section Five. The Lean text imports Mathlib.",
+        "domains": "The domain consists of cofinite additive submonoids of the nonnegative integers. The ideal carriers are subsets of the nonnegative integers containing zero and stable under addition by the parent semigroup.",
+        "evidence": {
+          "audit_sha256": "9ab34dec8c35b357984f4ca30ae2aa6eeb5713935ad610cbb7b898451129c0c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d62f698f9cb4254e8ea719a8842ae1dc6b499dbe8e6666f205bc8ae8559ad963"
+        },
+        "nonvacuity": "Every numerical semigroup has its unit normalized ideal, and the identity equivalence satisfies the poset-isomorphism premise when both semigroups are the same.",
+        "preparer": "site-publication-c959e97d0aa24818548733b74186946575e6099f",
+        "reviewer": "site-review-z3y6tQs6e7YFE6BV8nsrwuHYsO94wRRvdf9yrnfFVQY",
+        "source_sha256": "e540a3c13ff8609f84b4d0acd3ba74af0eb8333615df1cf8f679b35052c72688",
+        "target_digest": "0b2eb1efc2808ed2892f5b5684d679793129cc016560fefe60108b0d578e361d"
+      },
       "source": {
         "authors": [
           "Laura Casabella",
@@ -36,7 +60,7 @@
         "revision": "c959e97d0aa24818548733b74186946575e6099f",
         "sha256": "e540a3c13ff8609f84b4d0acd3ba74af0eb8333615df1cf8f679b35052c72688"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0b2eb1efc2808ed2892f5b5684d679793129cc016560fefe60108b0d578e361d"
     }
   }
